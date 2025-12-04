@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="FabrykaAspire.AppHost/FabrykaAspire.AppHost.csproj" />
+  <Project Path="FabrykaAspire.FabrykaAPI/FabrykaAPI.csproj" />
+  <Project Path="FabrykaAspire.ServiceDefaults/FabrykaAspire.ServiceDefaults.csproj" />
+  <Project Path="FabrykaAspire.Web/FabrykaAspire.Web.csproj" />
+  <Project Path="FabrykaModels/FabrykaModels.csproj" />
+</Solution>
