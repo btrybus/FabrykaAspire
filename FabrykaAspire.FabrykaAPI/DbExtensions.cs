@@ -31,9 +31,9 @@ public class DataSeeder
 
     public static IEnumerable<FabrykaModels.Hala> Hale =>
     [
-        new Hala { Nazwa = "Hala Produkcyjna 1", Adres = "ul. Przemysłowa 4" },
-        new Hala { Nazwa = "Magazyn", Adres = "ul. Przemysłowa 5" },
-        new Hala { Nazwa = "Biuro", Adres = "ul. Główna 1" }
+        new Hala { Nazwa = "Production Hall 1", Adres = "4 Industrial St." },
+        new Hala { Nazwa = "Warehouse", Adres = "5 Industrial St." },
+        new Hala { Nazwa = "Office", Adres = "1 Main St." }
     ];
 
     public static IEnumerable<FabrykaModels.Maszyna> Maszyny =>
@@ -41,185 +41,185 @@ public class DataSeeder
        
             new Maszyna
             {
-                Nazwa = "Tokarka",
+                Nazwa = "Lathe",
                 DataUruchomienia = new DateTime(2024, 11, 28, 13, 10, 0),
                 HalaId = 1,
-                Opis = "Maszyna do obróbki wałków i tulei przez toczenie."
+                Opis = "Machine for machining shafts and sleeves by turning."
             },
             new Maszyna
             {
-                Nazwa = "Drukarka",
+                Nazwa = "Printer",
                 DataUruchomienia = new DateTime(2024, 12, 4, 12, 28, 0),
                 HalaId = 3,
-                Opis = "Urządzenie do drukowania dokumentów produkcyjnych i etykiet."
+                Opis = "Device for printing production documents and labels."
             },
             new Maszyna
             {
-                Nazwa = "Wózek widłowy",
+                Nazwa = "Forklift",
                 DataUruchomienia = new DateTime(2024, 11, 13, 13, 10, 0),
                 HalaId = 1,
-                Opis = "Służy do transportu palet i ładunków w hali produkcyjnej."
+                Opis = "Used to transport pallets and loads in the production hall."
             },
             new Maszyna
             {
-                Nazwa = "Ploter",
+                Nazwa = "Plotter",
                 DataUruchomienia = new DateTime(2024, 11, 27, 13, 11, 0),
                 HalaId = 2,
-                Opis = "Urządzenie do wydruku rysunków technicznych i szablonów."
+                Opis = "Device for printing technical drawings and templates."
             },
             new Maszyna
             {
-                Nazwa = "Tokarka 2",
+                Nazwa = "Lathe 2",
                 DataUruchomienia = null,
                 HalaId = 2,
-                Opis = "Druga tokarka do obróbki precyzyjnych detali seryjnych."
+                Opis = "Second lathe for precision serial parts machining."
             },
             new Maszyna
             {
-                Nazwa = "Drukarka 3D",
+                Nazwa = "3D Printer",
                 DataUruchomienia = new DateTime(2024, 12, 3, 12, 26, 0),
                 HalaId = 1,
-                Opis = "Drukarka 3D do wykonywania prototypów i części zamiennych."
+                Opis = "3D printer for prototypes and spare parts."
             },
             new Maszyna
             {
-                Nazwa = "Frezarka CNC",
+                Nazwa = "CNC Milling Machine",
                 DataUruchomienia = new DateTime(2024, 11, 29, 8, 15, 0),
                 HalaId = 2,
-                Opis = "Frezarka sterowana numerycznie do obróbki skomplikowanych kształtów."
+                Opis = "Numerically controlled milling machine for complex shapes."
             },
             new Maszyna
             {
-                Nazwa = "Prasa hydrauliczna",
+                Nazwa = "Hydraulic Press",
                 DataUruchomienia = new DateTime(2024, 11, 30, 6, 45, 0),
                 HalaId = 3,
-                Opis = "Prasa do gięcia, tłoczenia i formowania elementów metalowych."
+                Opis = "Press for bending, stamping and forming metal elements."
             },
             new Maszyna
             {
-                Nazwa = "Robot spawalniczy",
+                Nazwa = "Welding Robot",
                 DataUruchomienia = new DateTime(2024, 12, 1, 14, 20, 0),
                 HalaId = 1,
-                Opis = "Zrobotyzowane stanowisko do automatycznego spawania detali."
+                Opis = "Robotic station for automatic welding of parts."
             },
             new Maszyna
             {
-                Nazwa = "Linia montażowa A",
+                Nazwa = "Assembly Line A",
                 DataUruchomienia = new DateTime(2024, 12, 2, 5, 55, 0),
                 HalaId = 2,
-                Opis = "Zautomatyzowana linia do montażu głównych podzespołów."
+                Opis = "Automated line for assembling main components."
             },
             new Maszyna
             {
-                Nazwa = "Komora lakiernicza",
+                Nazwa = "Paint Booth",
                 DataUruchomienia = new DateTime(2024, 11, 25, 10, 30, 0),
                 HalaId = 3,
-                Opis = "Komora do malowania i suszenia elementów lakierowanych."
+                Opis = "Booth for painting and drying painted parts."
             },
             new Maszyna
             {
-                Nazwa = "Wycinarka laserowa",
+                Nazwa = "Laser Cutter",
                 DataUruchomienia = new DateTime(2024, 11, 26, 16, 5, 0),
                 HalaId = 1,
-                Opis = "Maszyna do precyzyjnego cięcia blach wiązką laserową."
+                Opis = "Machine for precise sheet metal cutting with a laser beam."
             },
             new Maszyna
             {
-                Nazwa = "Skaner 3D",
+                Nazwa = "3D Scanner",
                 DataUruchomienia = new DateTime(2024, 12, 5, 9, 0, 0),
                 HalaId = 2,
-                Opis = "Urządzenie do skanowania elementów i tworzenia modeli 3D."
+                Opis = "Device for scanning parts and creating 3D models."
             },
             new Maszyna
             {
-                Nazwa = "Mieszalnik",
+                Nazwa = "Mixer",
                 DataUruchomienia = null,
                 HalaId = 3,
-                Opis = "Maszyna do mieszania surowców ciekłych lub sypkich."
+                Opis = "Machine for mixing liquid or granular raw materials."
             },
             new Maszyna
             {
-                Nazwa = "Pakowarka automatyczna",
+                Nazwa = "Automatic Packer",
                 DataUruchomienia = new DateTime(2024, 11, 24, 7, 40, 0),
                 HalaId = 1,
-                Opis = "Urządzenie do automatycznego pakowania wyrobów gotowych."
+                Opis = "Device for automatic packing of finished products."
             },
             new Maszyna
             {
-                Nazwa = "Linia testowa B",
+                Nazwa = "Test Line B",
                 DataUruchomienia = null,
                 HalaId = 2,
-                Opis = "Stanowisko do automatycznego testowania jakości produktów."
+                Opis = "Station for automatic product quality testing."
             },
             new Maszyna
             {
-                Nazwa = "Przenośnik taśmowy",
+                Nazwa = "Conveyor Belt",
                 DataUruchomienia = new DateTime(2024, 11, 21, 6, 20, 0),
                 HalaId = 1,
-                Opis = "Transportuje detale pomiędzy stanowiskami produkcyjnymi."
+                Opis = "Transports parts between production stations."
             },
             new Maszyna
             {
-                Nazwa = "Suszarka przemysłowa",
+                Nazwa = "Industrial Dryer",
                 DataUruchomienia = new DateTime(2024, 11, 22, 11, 45, 0),
                 HalaId = 2,
-                Opis = "Urządzenie do suszenia detali po myciu lub malowaniu."
+                Opis = "Device for drying parts after washing or painting."
             },
             new Maszyna
             {
-                Nazwa = "Młyn kulowy",
+                Nazwa = "Ball Mill",
                 DataUruchomienia = new DateTime(2024, 11, 23, 13, 0, 0),
                 HalaId = 3,
-                Opis = "Młyn do rozdrabniania i mielenia surowców."
+                Opis = "Mill for crushing and grinding raw materials."
             },
             new Maszyna
             {
-                Nazwa = "Stokarka precyzyjna",
+                Nazwa = "Precision Lathe",
                 DataUruchomienia = null,
                 HalaId = 1,
-                Opis = "Tokarka do bardzo dokładnej obróbki małych elementów."
+                Opis = "Lathe for very accurate machining of small parts."
             },
             new Maszyna
             {
-                Nazwa = "Linia pakowania C",
+                Nazwa = "Packing Line C",
                 DataUruchomienia = new DateTime(2024, 12, 6, 9, 10, 0),
                 HalaId = 2,
-                Opis = "Linia do końcowego pakowania i etykietowania produktów."
+                Opis = "Line for final packing and labeling of products."
             },
             new Maszyna
             {
-                Nazwa = "Magazyn automatyczny",
+                Nazwa = "Automated Warehouse",
                 DataUruchomienia = new DateTime(2024, 12, 7, 15, 35, 0),
                 HalaId = 3,
-                Opis = "Zautomatyzowany system składowania i wydawania komponentów."
+                Opis = "Automated system for storing and dispensing components."
             },
             new Maszyna
             {
-                Nazwa = "Agregat chłodniczy",
+                Nazwa = "Cooling Unit",
                 DataUruchomienia = new DateTime(2024, 11, 19, 4, 55, 0),
                 HalaId = 1,
-                Opis = "Zapewnia chłodzenie maszyn i układów technologicznych."
+                Opis = "Provides cooling for machines and technological systems."
             },
             new Maszyna
             {
-                Nazwa = "Komora klimatyczna",
+                Nazwa = "Climatic Chamber",
                 DataUruchomienia = null,
                 HalaId = 2,
-                Opis = "Komora do badań wyrobów w różnych warunkach temperatury i wilgotności."
+                Opis = "Chamber for testing products under different temperature and humidity."
             },
             new Maszyna
             {
-                Nazwa = "Prasa krawędziowa",
+                Nazwa = "Press Brake",
                 DataUruchomienia = new DateTime(2024, 11, 18, 17, 25, 0),
                 HalaId = 3,
-                Opis = "Maszyna do gięcia blach pod zadanym kątem."
+                Opis = "Machine for bending sheets at a set angle."
             },
             new Maszyna
             {
-                Nazwa = "Robot paletyzujący",
+                Nazwa = "Palletizing Robot",
                 DataUruchomienia = new DateTime(2024, 12, 8, 7, 5, 0),
                 HalaId = 1,
-                Opis = "Robot do układania kartonów i produktów na paletach."
+                Opis = "Robot for arranging boxes and products on pallets."
             }
 
     ];

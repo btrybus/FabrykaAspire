@@ -16,24 +16,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddNpgsqlDbContext<FabrykaDbContext>(connectionName: "fabrykadb");
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
+builder.AddKeyedOllamaApiClient(ServiceKeys.Llama).AddKeyedEmbeddingGenerator(ServiceKeys.Embedding);
+
+builder.Services.AddSingleton<FabrykaEmbeddings>();
 builder.Services.AddScoped<MaszynaAIService>();
-
-builder.AddOllamaSharpChatClient("ollama-llama3-2");
-builder.AddOllamaSharpEmbeddingGenerator("ollama-all-minilm");
-
-//builder.AddOllamaApiClient("ollama").AddEmbeddingGenerator();
-//builder.AddOllamaApiClient("ollama").AddChatClient();
-
-// add memory context
-//builder.Services.AddSingleton(sp =>
-//{
-//    return new MaszynaAIService(sp.GetService<IEmbeddingGenerator<string, Embedding<float>>>());
-//});
-
-
-
-// Register an in-memory vector store
-//builder.Services.AddInMemoryVectorStoreCollection<int, MaszynaVector>("maszyny");
 
 // Add JWT configuration
 builder.Services.AddAuthentication().AddJwtBearer(options =>
@@ -83,27 +69,20 @@ app.UseCors();
 
 app.UseMigration();
 
-
-var summaries = new[]
+using (var scope = app.Services.CreateScope())
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast = Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
-
-
+    try
+    {
+        var aiService = scope.ServiceProvider.GetRequiredService<FabrykaEmbeddings>();
+        var db = scope.ServiceProvider.GetRequiredService<FabrykaDbContext>();
+        var embeddingGenerator = scope.ServiceProvider.GetRequiredKeyedService<IEmbeddingGenerator<string, Embedding<float>>>(ServiceKeys.Embedding);
+        await aiService.InitEmbeddingsAsync(embeddingGenerator, db);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Failed to initialize embeddings: {ex.Message}");
+    }
+}
 
 app.MapGet("/maszyna/", async (FabrykaDbContext db) =>
     await db.Maszyny.ToListAsync());
@@ -178,22 +157,29 @@ app.MapGet("/maszynaoperator/{id}", async (int id, FabrykaDbContext db) =>
 // AI Search
 app.MapGet("maszyna/aisearch/{query}", async (string query, MaszynaAIService service) =>
 {
-    var maszyny = await service.SearchMachinesAsync(query);
-
-    var maszynyList =  maszyny.Select(m => new 
+    try
     {
-        m.Id,
-        m.Nazwa,
-        m.Opis,
-        m.DataUruchomienia,
-        Hala = m.Hala == null ? null : new 
-        {
-            m.Hala.Id,
-            m.Hala.Nazwa
-        },
-    });
+        var maszyny = await service.SearchMachinesAsync(query);
 
-return Results.Ok(maszynyList);
+        var maszynyList = maszyny.Select(m => new
+        {
+            m.Id,
+            m.Nazwa,
+            m.Opis,
+            m.DataUruchomienia,
+            Hala = m.Hala == null ? null : new
+            {
+                m.Hala.Id,
+                m.Hala.Nazwa
+            },
+        });
+
+        return Results.Ok(maszynyList);
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem(detail: ex.Message);
+    }
 })
 .WithName("AISearchMachines")
 .Produces<List<Maszyna>>(StatusCodes.Status200OK);
